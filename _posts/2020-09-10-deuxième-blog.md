@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: Deuxième blog
 author: FleauxTV
 image: /uploads/banner.jpg

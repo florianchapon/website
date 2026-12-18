@@ -1,0 +1,36 @@
+en:
+  nav_background: Background
+  nav_projects: Projects
+  nav_contact: Contact me!
+  see_project: See the project
+  form_name: Name
+  form_email: Email
+  form_message: Message
+  form_captcha: "Captcha: please type"
+  form_send: Send
+  form_sent: Message successfully sent!
+  form_captcha_error: The captcha does not match.
+  footer_thanks: Thank you for watching!
+  footer_rights: All rights reserved.
+  footer_social: Find me here too
+  cookies_text: "**Cookies?** I use Google Analytics to count visits and clicks. Nothing is loaded without your consent, and you can change your mind with the “Cookies” link at the bottom of the page."
+  cookies_decline: Decline
+  cookies_accept: Accept
+fr:
+  nav_background: Parcours
+  nav_projects: Projets
+  nav_contact: Contact
+  see_project: Voir le projet
+  form_name: Nom
+  form_email: Email
+  form_message: Message
+  form_captcha: "Captcha : recopiez"
+  form_send: Envoyer
+  form_sent: Message envoyé !
+  form_captcha_error: Le captcha ne correspond pas.
+  footer_thanks: Merci de votre visite !
+  footer_rights: Tous droits réservés.
+  footer_social: Retrouvez-moi aussi ici
+  cookies_text: "**Des cookies ?** J'utilise Google Analytics pour compter les visites et les clics. Rien n'est chargé sans votre accord, et vous pouvez changer d'avis avec le lien « Cookies » en bas de page."
+  cookies_decline: Refuser
+  cookies_accept: Accepter

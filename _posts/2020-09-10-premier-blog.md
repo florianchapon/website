@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: Premier blog
 author: FleauxTV
 image: /uploads/banner-1.png

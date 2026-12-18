@@ -1,10 +1,8 @@
-google_analytics: UA-178410963-1
+url: https://www.florian-chapon.fr
+google_analytics: G-0RP01QWN9F
 plugins:
   - jekyll-feed
   - jekyll-sitemap
-include:
-  - _pages
-  - _projets
 theme: jekyll-theme-cayman
 repository: florianchapon/website
 header_pages:
@@ -19,14 +17,34 @@ collections:
   projets:
     output: true
     permalink: /:path/
-title: Florian Chapon • Product manager • Grenoble
+title: Florian Chapon
+tagline: Product manager in Grenoble
 exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules
   - update_boostrap.sh
 email: chapon.florian@gmail.com
-description: Explore the portfolio of Florian Chapon, a product manager in electrochemistry based in Grenoble. Discover my work, including side projects in graphic design, video editing, coding, and more!
-footer:
-  title: test footer info
-  description: test description
+description: Portfolio of Florian Chapon, product manager in electrochemistry based in Grenoble, France. Work experience, education, side projects, CV and contact.
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og-image.jpg
+  - scope:
+      path: _pages
+    values:
+      layout: page
+  - scope:
+      path: _projets
+    values:
+      layout: projet
+  - scope:
+      path: admin
+    values:
+      sitemap: false
+  - scope:
+      path: uploads
+    values:
+      sitemap: false
+linkedin: https://www.linkedin.com/in/florianchapon/
