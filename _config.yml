@@ -1,4 +1,3 @@
-google_analytics: UA-178410963-1
 plugins:
   - jekyll-feed
   - jekyll-sitemap
@@ -19,7 +18,8 @@ collections:
   projets:
     output: true
     permalink: /:path/
-title: Florian Chapon • Product manager • Grenoble
+title: Florian Chapon
+tagline: Product manager in Grenoble
 exclude:
   - Gemfile
   - Gemfile.lock

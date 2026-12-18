@@ -5,13 +5,13 @@ heroheader:
   banniere: /uploads/background.jpg
   hero-image: /uploads/hero-picture-nobg.png
   image: /uploads/hero-picture-nobg.webp
-  title: "# I'm [Florian CHAPON.](https://florianchapon.github.io/web-test/) A
+  title: "# I'm [Florian CHAPON.](#background) A
     product manager passionate about science and technology !"
   subtitle: Thank you for stopping by ! Specialized in electrochemistry and
-    marketing, i'm a curious humain being who continuously loves learning and
+    marketing, I'm a curious human being who continuously loves learning and
     doing things by myself. Learn more
-    about [me](https://florianchapon.github.io/web-test/) or about [my side
-    projects](https://florianchapon.github.io/web-test/).
+    about [me](#background) or about [my side
+    projects](https://github.com/florianchapon).
 background:
   background-jobs:
     - title: Product manager
@@ -22,7 +22,7 @@ background:
       start-date: Oct. 2021
       description: >-
         Management of the potentiostats/galvanostats and impedance analyzers
-        product ranges.Management of the add-on instrument and accessories
+        product ranges. Management of the add-on instrument and accessories
         product range.
 
         Strategic and operational marketing, product lifecycle management, customer support (technical and applicative one)...
@@ -32,8 +32,8 @@ background:
       company: BioLogic
       link: https://www.biologic.net/
       place: Seyssinet-Pariset, FRANCE
-      end-date: Oct.2021
-      start-date: Oct.2017
+      end-date: Oct. 2021
+      start-date: Oct. 2017
       description: >-
         Product management of the "Battery Holders" and "Connection Accessories"
         product ranges.\
@@ -52,8 +52,8 @@ background:
       company: IRCELYON, (CNRS)
       link: https://www.ircelyon.univ-lyon1.fr/
       place: Villeurbanne, FRANCE
-      end-date: Sept.2017
-      start-date: Sept.2013
+      end-date: Sept. 2017
+      start-date: Sept. 2013
       description: >-
         Engineering and Process Intensification Team.\
 
@@ -72,7 +72,7 @@ background:
   background-education:
     - degree: Master Degree
       specialty: Chemistry & Marketing techniques
-      place: Université Grenobles Alpes (UGA), Grenoble
+      place: Université Grenoble Alpes (UGA), Grenoble
     - degree: Bachelor of Science
       specialty: Analytical techniques
       place: Université Claude Bernard, Lyon.

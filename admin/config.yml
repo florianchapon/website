@@ -16,6 +16,7 @@ collections:
         file: "_config.yml"
         fields:
           - {label: "titre", name: "title", widget: "string"}
+          - {label: "Sous-titre SEO (onglet et Google)", name: "tagline", widget: "string"}
           - {label : "email", name: "email", widget: "string"}
           - {label : "Description", name: "description", widget: "string"}
           - label: "Footer info"
