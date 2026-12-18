@@ -1,81 +1,21 @@
 hero:
-  title_en: I'm **Florian CHAPON.** A product manager passionate about science and technology!
-  title_fr: Je suis **Florian CHAPON.** Product manager passionné de science et de technologie !
-  text_en: Specialized in electrochemistry and marketing. Curious by nature, I never stop learning and I build my own tools.
-  text_fr: Spécialisé en électrochimie et en marketing. Curieux de nature, j'apprends en continu et je crée mes propres outils.
   button_projects_en: See my projects
   button_projects_fr: Voir mes projets
   button_background_en: My background
   button_background_fr: Mon parcours
+  title_en: I'm **Florian CHAPON.** A product manager passionate about science and
+    technology!
+  title_fr: Je suis **Florian CHAPON.** Product manager passionné de science et de
+    technologie !
+  text_en: Specialized in electrochemistry and marketing. Curious by nature, I
+    never stop learning and I build my own tools.
   image: /uploads/florian-chapon.webp
+  text_fr: Spécialisé en électrochimie et en marketing. Curieux de nature,
+    j'apprends en continu et je crée mes propres outils.
 background:
-  title_en: My background
-  title_fr: Mon parcours
-  intro_en: Here's a snapshot of my professional journey and the education that fuels my passion.
-  intro_fr: Un aperçu de mon expérience professionnelle et des études qui nourrissent ma passion.
-  jobs_title_en: Work experience
-  jobs_title_fr: Expérience professionnelle
-  jobs:
-    - title_en: Product manager
-      title_fr: Product manager
-      company: BioLogic
-      link: https://www.biologic.net/
-      place: Seyssinet-Pariset
-      dates_en: Since Oct. 2021
-      dates_fr: Depuis oct. 2021
-      description_en: |-
-        In charge of the potentiostat/galvanostat and impedance analyzer ranges, the auxiliary instruments and the company's accessories.
-
-        - Definition and roll-out of the marketing strategy
-        - Management of the product lifecycle
-        - Technical and application support for customers
-      description_fr: |-
-        Responsable des gammes de potentiostats/galvanostats et d'analyseurs d'impédance, des instruments auxiliaires et des accessoires de la société.
-
-        - Définition de la stratégie marketing et déploiement opérationnel
-        - Pilotage du cycle de vie des produits
-        - Accompagnement technique et applicatif des clients
-      logo: /uploads/logo-biologic.png
-    - title_en: Application Laboratory Coordinator
-      title_fr: Coordinateur du laboratoire d'applications
-      company: BioLogic
-      link: https://www.biologic.net/
-      place: Seyssinet-Pariset
-      dates_en: Oct. 2017 to Oct. 2021
-      dates_fr: Oct. 2017 à oct. 2021
-      description_en: |-
-        - Management of the battery holder and connection accessory ranges
-        - Design of experiments and writing of application notes, marketing documents and manuals, in French and English
-        - Resolution of second-level customer requests, backed by measurements
-        - Testing of prototypes: software, instruments, accessories
-        - Independent management of 4 laboratories
-      description_fr: |-
-        - Gestion des gammes de supports de batteries et d'accessoires de connexion
-        - Conception d'expériences et rédaction de notes d'application, documents marketing et manuels, en français et en anglais
-        - Résolution des demandes clients de second niveau, mesures à l'appui
-        - Tests de prototypes : logiciels, instruments, accessoires
-        - Gestion de 4 laboratoires en autonomie
-      logo: /uploads/logo-biologic-noir.png
-    - title_en: Chemistry Engineer
-      title_fr: Ingénieur chimiste
-      company: IRCELYON (CNRS)
-      link: https://www.ircelyon.univ-lyon1.fr/
-      place: Villeurbanne
-      dates_en: Sept. 2013 to Sept. 2017
-      dates_fr: Sept. 2013 à sept. 2017
-      description_en: |-
-        - Development and maintenance of measurement instruments for catalysis
-        - Installation of test benches: reactors, gas lines, temperature and pressure
-        - Maintenance of gas chromatographs, a mass spectrometer and vacuum systems
-        - Experimental measurements for European research projects
-      description_fr: |-
-        - Développement et maintenance d'instruments de mesure pour la catalyse
-        - Installation de bancs de tests : réacteurs, lignes de gaz, température et pression
-        - Maintenance de chromatographes, d'un spectromètre de masse et de systèmes sous vide
-        - Conduite de mesures expérimentales pour des projets de recherche européens
-      logo: /uploads/logo-ircelyon.png
+  cv_label_en: Download my CV
+  cv_label_fr: Télécharger mon CV
   education_title_en: Education
-  education_title_fr: Formation
   education:
     - title_en: Master Degree
       title_fr: Master
@@ -89,25 +29,117 @@ background:
       specialty_fr: Techniques analytiques
       school: Université Claude Bernard, Lyon
       logo: /uploads/logo-lyon1.png
-  cv_label_en: Download my CV
-  cv_label_fr: Télécharger mon CV
+  education_title_fr: Formation
+  title_en: My backgroundd
+  title_fr: Mon parcourss
   cv: /uploads/2025-12-florian-chapon-cv.pdf
+  jobs:
+    - dates_en: Since Oct. 2021
+      dates_fr: Depuis oct. 2021
+      place: Seyssinet-Pariset
+      logo: /uploads/logo-biologic.png
+      description_en: >-
+        In charge of the potentiostat/galvanostat and impedance analyzer ranges,
+        the auxiliary instruments and the company's accessories.
+
+
+        - Definition and roll-out of the marketing strategy
+
+        - Management of the product lifecycle
+
+        - Technical and application support for customers
+      description_fr: >-
+        Responsable des gammes de potentiostats/galvanostats et d'analyseurs
+        d'impédance, des instruments auxiliaires et des accessoires de la
+        société.
+
+
+        - Définition de la stratégie marketing et déploiement opérationnel
+
+        - Pilotage du cycle de vie des produits
+
+        - Accompagnement technique et applicatif des clients
+      title_en: Product manager
+      title_fr: Product manager
+      link: https://www.biologic.net/
+      company: BioLogic
+    - dates_en: Oct. 2017 to Oct. 2021
+      dates_fr: Oct. 2017 à oct. 2021
+      place: Seyssinet-Pariset
+      logo: /uploads/logo-biologic-noir.png
+      description_en: >-
+        - Management of the battery holder and connection accessory ranges
+
+        - Design of experiments and writing of application notes, marketing documents and manuals, in French and English
+
+        - Resolution of second-level customer requests, backed by measurements
+
+        - Testing of prototypes: software, instruments, accessories
+
+        - Independent management of 4 laboratories
+      description_fr: >-
+        - Gestion des gammes de supports de batteries et d'accessoires de
+        connexion
+
+        - Conception d'expériences et rédaction de notes d'application, documents marketing et manuels, en français et en anglais
+
+        - Résolution des demandes clients de second niveau, mesures à l'appui
+
+        - Tests de prototypes : logiciels, instruments, accessoires
+
+        - Gestion de 4 laboratoires en autonomie
+      title_en: Application Laboratory Coordinator
+      title_fr: Coordinateur du laboratoire d'applications
+      link: https://www.biologic.net/
+      company: BioLogic
+    - dates_en: Sept. 2013 to Sept. 2017
+      dates_fr: Sept. 2013 à sept. 2017
+      place: Villeurbanne
+      logo: /uploads/logo-ircelyon.png
+      description_en: >-
+        - Development and maintenance of measurement instruments for catalysis
+
+        - Installation of test benches: reactors, gas lines, temperature and pressure
+
+        - Maintenance of gas chromatographs, a mass spectrometer and vacuum systems
+
+        - Experimental measurements for European research projects
+      description_fr: >-
+        - Développement et maintenance d'instruments de mesure pour la catalyse
+
+        - Installation de bancs de tests : réacteurs, lignes de gaz, température et pression
+
+        - Maintenance de chromatographes, d'un spectromètre de masse et de systèmes sous vide
+
+        - Conduite de mesures expérimentales pour des projets de recherche européens
+      title_en: Chemistry Engineer
+      title_fr: Ingénieur chimiste
+      link: https://www.ircelyon.univ-lyon1.fr/
+      company: IRCELYON (CNRS)
+  jobs_title_en: Work experience
+  jobs_title_fr: Expérience professionnelle
+  intro_en: Here's a snapshot of my professional journey and the education that
+    fuels my passion.
+  intro_fr: Un aperçu de mon expérience professionnelle et des études qui
+    nourrissent ma passion.
 projects:
   title_en: Things I build
   title_fr: Ce que je crée
   intro_en: Side projects, designed and shipped by myself.
   intro_fr: Des projets personnels, conçus et publiés par mes soins.
   list:
-    - title: YouTube Plus
-      text_en: Floating player, screenshots, cinema mode and finer volume, right inside YouTube.
-      text_fr: Lecteur flottant, captures d'écran, mode cinéma et volume plus précis, directement dans YouTube.
-      stat_en: 500+ users
-      stat_fr: 500+ utilisateurs
+    - stat_en: 500+ users
       note_en: Free, with no data collection
+      stat_fr: 500+ utilisateurs
+      title: YouTube Plus
       note_fr: Gratuit, sans collecte de données
       link: https://youtube-plus.florian-chapon.fr/
-      image: /uploads/youtube-plus.webp
       video: /uploads/youtube-plus.mp4
+      text_en: Floating player, screenshots, cinema mode and finer volume, right
+        inside YouTube.
+      image: /uploads/youtube-plus.webp
+      text_fr: Lecteur flottant, captures d'écran, mode cinéma et volume plus précis,
+        directement dans YouTube.
   github:
     title_en: On GitHub
     title_fr: Sur GitHub
