@@ -1,4 +1,5 @@
 ---
+sitemap: false
 title: Troisième blog
 author: FleauxTV
 image: /uploads/banner-1.png

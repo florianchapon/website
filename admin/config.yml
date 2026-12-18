@@ -7,70 +7,193 @@ publish_mode: editorial_workflow
 
 media_folder: "uploads"
 
-collections:
-  - name: "websitesettings" # Settings site
-    label: "Settings du site"
-    files:
-      - label: "Settings"
-        name: "settings"
-        file: "_config.yml"
-        fields:
-          - {label: "titre", name: "title", widget: "string"}
-          - {label: "Sous-titre SEO (onglet et Google)", name: "tagline", widget: "string"}
-          - {label : "email", name: "email", widget: "string"}
-          - {label : "Description", name: "description", widget: "string"}
-          - label: "Footer info"
-            name: "footer"
-            widget: "object"
-            fields:
-              - {label: "Titre", name: "title", widget: "string"}
-              - {label: "Description", name: "description", widget: "string"}
-              - label: "social"
-                name: "social"
-                widget: "list"
-                fields:
-                  - {label: "Icone font-awesome", name: "icon", widget: "string"}
-                  - {label: "Nom du lien", name: "name", widget: "string"}
-                  - {label: "Lien réseaux social", name: "link", widget: "string"}
+public_folder: "/uploads"
 
+collections:
   - name: "homepage"
-    label: "Home page"
+    label: "Page d'accueil"
     files:
-      - label: "Home page"
+      - label: "Contenu de l'accueil (FR et EN)"
         name: "home"
-        file: "index.md"
-        fields: # Fields of the home page
-          - label: "Hero header" # Field de la catégorie bannière 
-            name: "heroheader"
+        file: "_data/home.yml"
+        editor: {preview: false}
+        fields:
+          - label: "En-tête"
+            name: "hero"
             widget: "object"
+            collapsed: true
             fields:
-              - {label: "Titre", name: "title", widget: "markdown"}
-              - {label: "Sous-titre", name: "subtitle", widget: "markdown"}
-              - {label: "Image", name: "image", widget: "image"}
-          - label: "Background"
+              - {label: "Titre (FR)", name: "title_fr", widget: "string", hint: "Le texte entre **doubles étoiles** est en jaune"}
+              - {label: "Titre (EN)", name: "title_en", widget: "string", hint: "Le texte entre **doubles étoiles** est en jaune"}
+              - {label: "Texte (FR)", name: "text_fr", widget: "text"}
+              - {label: "Texte (EN)", name: "text_en", widget: "text"}
+              - {label: "Bouton projets (FR)", name: "button_projects_fr", widget: "string"}
+              - {label: "Bouton projets (EN)", name: "button_projects_en", widget: "string"}
+              - {label: "Bouton parcours (FR)", name: "button_background_fr", widget: "string"}
+              - {label: "Bouton parcours (EN)", name: "button_background_en", widget: "string"}
+              - {label: "Photo", name: "image", widget: "image"}
+          - label: "Parcours"
             name: "background"
             widget: "object"
-            fields:    
-              - label : "Background-jobs" # Services
-                name: "background-jobs"
+            collapsed: true
+            fields:
+              - {label: "Titre (FR)", name: "title_fr", widget: "string"}
+              - {label: "Titre (EN)", name: "title_en", widget: "string"}
+              - {label: "Introduction (FR)", name: "intro_fr", widget: "text"}
+              - {label: "Introduction (EN)", name: "intro_en", widget: "text"}
+              - {label: "Titre de l'expérience (FR)", name: "jobs_title_fr", widget: "string"}
+              - {label: "Titre de l'expérience (EN)", name: "jobs_title_en", widget: "string"}
+              - label: "Emplois (le premier est mis en avant)"
+                name: "jobs"
                 widget: "list"
-                fields: 
-                  - {label: "Image emploi", name: "image", widget: "string"} 
-                  - {label: "Titre emploi", name: "title", widget: "string"} 
-                  - {label: "Entreprise", name: "company", widget: "string"} 
-                  - {label: "Lien entreprise", name: "link", widget: "string"}
+                collapsed: true
+                label_singular: "emploi"
+                summary: "{{fields.title_fr}}, {{fields.company}}"
+                fields:
+                  - {label: "Poste (FR)", name: "title_fr", widget: "string"}
+                  - {label: "Poste (EN)", name: "title_en", widget: "string"}
+                  - {label: "Entreprise", name: "company", widget: "string"}
+                  - {label: "Lien de l'entreprise", name: "link", widget: "string"}
                   - {label: "Lieu", name: "place", widget: "string"}
-                  - {label: "Date de fin", name: "end-date", widget: "string"}
-                  - {label: "Date de début", name: "start-date", widget: "string"}
-                  - {label: "Description emploi", name: "description", widget: "markdown"}
-              - label : "Background-education" # Services
-                name: "background-education"
+                  - {label: "Dates (FR)", name: "dates_fr", widget: "string"}
+                  - {label: "Dates (EN)", name: "dates_en", widget: "string"}
+                  - {label: "Missions (FR)", name: "description_fr", widget: "markdown", buttons: ["bold", "italic", "link", "bulleted-list"], editor_components: []}
+                  - {label: "Missions (EN)", name: "description_en", widget: "markdown", buttons: ["bold", "italic", "link", "bulleted-list"], editor_components: []}
+                  - {label: "Logo (facultatif, affiché sur PC)", name: "logo", widget: "image", required: false}
+              - {label: "Titre de la formation (FR)", name: "education_title_fr", widget: "string"}
+              - {label: "Titre de la formation (EN)", name: "education_title_en", widget: "string"}
+              - label: "Diplômes"
+                name: "education"
                 widget: "list"
-                fields: 
-                  - {label: "Diplome", name: "degree", widget: "string"} 
-                  - {label: "Specialite", name: "specialty", widget: "string"} 
-                  - {label: "Lieu", name: "place", widget: "markdown"}   
-              - {label: "Lien CV", name: "cvlink", widget: "file" }
+                collapsed: true
+                label_singular: "diplôme"
+                summary: "{{fields.title_fr}}, {{fields.school}}"
+                fields:
+                  - {label: "Diplôme (FR)", name: "title_fr", widget: "string"}
+                  - {label: "Diplôme (EN)", name: "title_en", widget: "string"}
+                  - {label: "Spécialité (FR)", name: "specialty_fr", widget: "string"}
+                  - {label: "Spécialité (EN)", name: "specialty_en", widget: "string"}
+                  - {label: "École", name: "school", widget: "string"}
+                  - {label: "Logo (facultatif, affiché sur PC)", name: "logo", widget: "image", required: false}
+              - {label: "Bouton du CV (FR)", name: "cv_label_fr", widget: "string"}
+              - {label: "Bouton du CV (EN)", name: "cv_label_en", widget: "string"}
+              - {label: "Fichier du CV", name: "cv", widget: "file"}
+          - label: "Projets"
+            name: "projects"
+            widget: "object"
+            collapsed: true
+            fields:
+              - {label: "Titre (FR)", name: "title_fr", widget: "string"}
+              - {label: "Titre (EN)", name: "title_en", widget: "string"}
+              - {label: "Introduction (FR)", name: "intro_fr", widget: "text"}
+              - {label: "Introduction (EN)", name: "intro_en", widget: "text"}
+              - label: "Projets"
+                name: "list"
+                widget: "list"
+                collapsed: true
+                label_singular: "projet"
+                summary: "{{fields.title}}"
+                fields:
+                  - {label: "Nom", name: "title", widget: "string"}
+                  - {label: "Description (FR)", name: "text_fr", widget: "text"}
+                  - {label: "Description (EN)", name: "text_en", widget: "text"}
+                  - {label: "Chiffre clé (FR)", name: "stat_fr", widget: "string", required: false}
+                  - {label: "Chiffre clé (EN)", name: "stat_en", widget: "string", required: false}
+                  - {label: "Précision sous le chiffre (FR)", name: "note_fr", widget: "string", required: false}
+                  - {label: "Précision sous le chiffre (EN)", name: "note_en", widget: "string", required: false}
+                  - {label: "Lien", name: "link", widget: "string"}
+                  - {label: "Image", name: "image", widget: "image"}
+                  - {label: "Vidéo mp4 (facultative)", name: "video", widget: "file", required: false}
+              - label: "Bandeau GitHub"
+                name: "github"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - {label: "Titre (FR)", name: "title_fr", widget: "string"}
+                  - {label: "Titre (EN)", name: "title_en", widget: "string"}
+                  - {label: "Texte (FR)", name: "text_fr", widget: "string"}
+                  - {label: "Texte (EN)", name: "text_en", widget: "string"}
+                  - {label: "Lien", name: "link", widget: "string"}
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            collapsed: true
+            fields:
+              - {label: "Titre (FR)", name: "title_fr", widget: "string"}
+              - {label: "Titre (EN)", name: "title_en", widget: "string"}
+              - {label: "Introduction (FR)", name: "intro_fr", widget: "text"}
+              - {label: "Introduction (EN)", name: "intro_en", widget: "text"}
+      - label: "Boutons, menu et formulaire (FR et EN)"
+        name: "ui"
+        file: "_data/ui.yml"
+        editor: {preview: false}
+        fields:
+          - label: "Français"
+            name: "fr"
+            widget: "object"
+            collapsed: true
+            fields:
+              - {label: "Menu : parcours", name: "nav_background", widget: "string"}
+              - {label: "Menu : projets", name: "nav_projects", widget: "string"}
+              - {label: "Menu : contact", name: "nav_contact", widget: "string"}
+              - {label: "Bouton d'un projet", name: "see_project", widget: "string"}
+              - {label: "Formulaire : nom", name: "form_name", widget: "string"}
+              - {label: "Formulaire : email", name: "form_email", widget: "string"}
+              - {label: "Formulaire : message", name: "form_message", widget: "string"}
+              - {label: "Formulaire : captcha (le code est ajouté après)", name: "form_captcha", widget: "string"}
+              - {label: "Formulaire : envoyer", name: "form_send", widget: "string"}
+              - {label: "Formulaire : message envoyé", name: "form_sent", widget: "string"}
+              - {label: "Formulaire : erreur de captcha", name: "form_captcha_error", widget: "string"}
+              - {label: "Pied de page : remerciement", name: "footer_thanks", widget: "string"}
+              - {label: "Pied de page : droits", name: "footer_rights", widget: "string"}
+              - {label: "Pied de page : réseaux", name: "footer_social", widget: "string"}
+              - {label: "Cookies : texte", name: "cookies_text", widget: "text"}
+              - {label: "Cookies : refuser", name: "cookies_decline", widget: "string"}
+              - {label: "Cookies : accepter", name: "cookies_accept", widget: "string"}
+          - label: "Anglais"
+            name: "en"
+            widget: "object"
+            collapsed: true
+            fields:
+              - {label: "Menu : parcours", name: "nav_background", widget: "string"}
+              - {label: "Menu : projets", name: "nav_projects", widget: "string"}
+              - {label: "Menu : contact", name: "nav_contact", widget: "string"}
+              - {label: "Bouton d'un projet", name: "see_project", widget: "string"}
+              - {label: "Formulaire : nom", name: "form_name", widget: "string"}
+              - {label: "Formulaire : email", name: "form_email", widget: "string"}
+              - {label: "Formulaire : message", name: "form_message", widget: "string"}
+              - {label: "Formulaire : captcha (le code est ajouté après)", name: "form_captcha", widget: "string"}
+              - {label: "Formulaire : envoyer", name: "form_send", widget: "string"}
+              - {label: "Formulaire : message envoyé", name: "form_sent", widget: "string"}
+              - {label: "Formulaire : erreur de captcha", name: "form_captcha_error", widget: "string"}
+              - {label: "Pied de page : remerciement", name: "footer_thanks", widget: "string"}
+              - {label: "Pied de page : droits", name: "footer_rights", widget: "string"}
+              - {label: "Pied de page : réseaux", name: "footer_social", widget: "string"}
+              - {label: "Cookies : texte", name: "cookies_text", widget: "text"}
+              - {label: "Cookies : refuser", name: "cookies_decline", widget: "string"}
+              - {label: "Cookies : accepter", name: "cookies_accept", widget: "string"}
+
+  - name: "websitesettings"
+    label: "Réglages du site"
+    files:
+      - label: "Réglages et référencement anglais"
+        name: "settings"
+        file: "_config.yml"
+        editor: {preview: false}
+        fields:
+          - {label: "Nom du site", name: "title", widget: "string"}
+          - {label: "Sous-titre SEO (EN, onglet et Google)", name: "tagline", widget: "string"}
+          - {label: "Description SEO (EN, environ 155 caractères)", name: "description", widget: "text"}
+          - {label: "Email", name: "email", widget: "string"}
+          - {label: "Lien LinkedIn", name: "linkedin", widget: "string"}
+          - {label: "Identifiant Google Analytics (G-...)", name: "google_analytics", widget: "string", required: false}
+      - label: "Référencement français"
+        name: "seo_fr"
+        file: "fr.md"
+        editor: {preview: false}
+        fields:
+          - {label: "Titre SEO (FR, onglet et Google)", name: "title", widget: "string"}
+          - {label: "Description SEO (FR, environ 155 caractères)", name: "description", widget: "text"}
 
   - name: "Articles"
     label: "Articles"
@@ -86,11 +209,10 @@ collections:
   - name: "Page"
     label: "Pages"
     folder: "_pages"
-    layout: page
     create: true
     slug: "{{slug}}"
     fields: # The fields for each pages
-      - {label: "Titre", name: "titre", widget: "string"}
+      - {label: "Titre", name: "title", widget: "string"}
       - {label: "Image bannière", name: "banniere", widget: "image"}
       - {label: "Texte", name: "body", widget: "markdown"}
                
@@ -99,7 +221,6 @@ collections:
     label: "Projets"
     folder: "_projets"
     create: true
-    layout: project
     slug: "{{slug}}"
     fields: # The fields for each document, usually in front matter
       - {label: "Titre", name: "title", widget: "string"}

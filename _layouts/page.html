@@ -1,22 +1,9 @@
 ---
 layout: default
 ---
-
-<div class="container my-5">
-  <div class="row">
-    <div class="col m-4">
-      <!-- BASE PAGE -->
-      <article>
-          <header>
-            <h1 class="text-center">{{ page.title | escape }}</h1>
-          </header>
-
-          <section>
-            {{ content }}
-          </section>
-        </article>
-      <!-- FIN BASE PAGE -->
-
-    </div>
+<section class="wrap page">
+  <h1>{{ page.title | escape }}</h1>
+  <div class="text">
+{{ content }}
   </div>
-</div>
+</section>

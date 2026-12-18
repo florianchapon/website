@@ -1,16 +1,17 @@
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign ui = site.data.ui[lang] -%}
+{%- if lang == "fr" %}{% assign home_url = "/fr/" | relative_url %}{% else %}{% assign home_url = "/" | relative_url %}{% endif -%}
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
-
-  {%- include head.html -%}
-
-  <body class="push-page">
-
-    {%- include header.html -%}
-      <!-- Include content from pages or posts -->
-            {{ content }}
-
-    {%- include footer.html -%}
-
-  </body>
-
+<html lang="{{ lang }}">
+{% include head.html %}
+<body>
+{% include header.html %}
+<main id="top">
+{{ content }}
+</main>
+{% include footer.html %}
+{%- if site.google_analytics %}
+{% include consent.html %}
+{%- endif %}
+</body>
 </html>

@@ -1,214 +1,117 @@
 ---
 layout: default
 ---
+{%- comment -%} All the texts are in _data/home.yml: every field exists in _en and _fr. {%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign ui = site.data.ui[lang] -%}
+{%- assign home = site.data.home -%}
+{%- assign title = "title_" | append: lang -%}
+{%- assign intro = "intro_" | append: lang -%}
+{%- assign text = "text_" | append: lang -%}
+{%- assign dates = "dates_" | append: lang -%}
+{%- assign description = "description_" | append: lang -%}
+{%- assign specialty = "specialty_" | append: lang -%}
+{%- assign stat = "stat_" | append: lang -%}
+{%- assign note = "note_" | append: lang -%}
+{%- assign jobs_title = "jobs_title_" | append: lang -%}
+{%- assign education_title = "education_title_" | append: lang -%}
+{%- assign cv_label = "cv_label_" | append: lang -%}
+{%- assign button_projects = "button_projects_" | append: lang -%}
+{%- assign button_background = "button_background_" | append: lang -%}
 
-	
-
-<!-- Hero header main page -->
-<div id="hero-header">
-	<div>
-
-	</div>
-	<div class="hero-section">
-			<div id="hero-title">
-				<!--<h1>-->{{page.heroheader.title | markdownify}}<!--</h1>--> 
-				<p>{{page.heroheader.subtitle | markdownify}}</p>
-			</div>
-			<div id="hero-picture" style="background-image:url({{page.heroheader.image}})"></div>
-	</div>
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>{{ home.hero[title] | markdownify | remove: "<p>" | remove: "</p>" | strip }}</h1>
+      <p>{{ home.hero[text] }}</p>
+      <div class="actions">
+        <a class="btn" href="#projects">{{ home.hero[button_projects] }}</a>
+        <a class="btn line" href="#background">{{ home.hero[button_background] }}</a>
+      </div>
+    </div>
+    <div class="photo"><img src="{{ home.hero.image | relative_url }}" alt="Florian Chapon" fetchpriority="high"></div>
+  </div>
 </div>
 
-<!-- Content -->
-<!-- Background section -->
-<div id="background"> 
-	<!-- Background -->    
-	<div class="wrapper">
-		<h2 class="caps">My background</h2>
-		<h3>Here’s a snapshot of my professional journey and the education that fuels my passion.</h3>
-		<div class="section-background">
-			<!-- Job section -->
-			<div class="jobs">
-				<div style="fill:#FFF;margin-bottom:20px;">
-					<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100px" height="100px" viewBox="0 0 512 512" version="1.1">
-						
-						<path d="M1.20792265e-13,197.76 C54.5835501,218.995667 112.186031,231.452204 170.666667,234.666667 L170.666667,277.333333 L256,277.333333 L256,234.666667 C314.339546,231.013 371.833936,218.86731 426.666667,198.613333 L426.666667,362.666667 L1.20792265e-13,362.666667 L1.20792265e-13,197.76 Z M277.333333,-1.42108547e-14 L298.666667,21.3333333 L298.666667,64 L426.666667,64 L426.666667,175.146667 C361.254942,199.569074 292.110481,212.488551 222.293333,213.333333 L222.293333,213.333333 L206.933333,213.333333 C136.179047,212.568604 66.119345,199.278929 7.10542736e-15,174.08 L7.10542736e-15,174.08 L7.10542736e-15,64 L128,64 L128,21.3333333 L149.333333,-1.42108547e-14 L277.333333,-1.42108547e-14 Z M256,42.6666667 L170.666667,42.6666667 L170.666667,64 L256,64 L256,42.6666667 Z" id="Combined-Shape-Copy">
-					
-					</path>
-					</svg>
-				</div>
-				<h3 style="font-size: 38px;">Work experience</h3>
-			</div>
-			
-			<!-- Boucle de gestion de jobs -->
-			{% for background-jobs in page.background.background-jobs %}
+<section id="background" class="wrap">
+  <h2>{{ home.background[title] }}</h2>
+  <p class="intro">{{ home.background[intro] }}</p>
+  <div class="bento">
+    {%- assign others = home.background.jobs.size | minus: 1 | modulo: 2 %}
+    {%- for job in home.background.jobs %}
+    <article class="tile job{% if forloop.first %} blue job1{% elsif forloop.last and others == 1 %} wide{% endif %}">
+      {%- if forloop.first %}
+      <div class="top"><svg class="icon" viewBox="0 0 512 363" aria-hidden="true" style="height:auto"><path transform="scale(1.2)" d="M0,197.76C54.58,219 112.19,231.45 170.67,234.67V277.33H256V234.67C314.34,231.01 371.83,218.87 426.67,198.61V362.67H0ZM277.33,0L298.67,21.33V64H426.67V175.15C361.25,199.57 292.11,212.49 222.29,213.33H206.93C136.18,212.57 66.12,199.28 0,174.08V64H128V21.33L149.33,0ZM256,42.67H170.67V64H256Z"/></svg><h3>{{ home.background[jobs_title] }}</h3></div>
+      {%- endif %}
+      <div class="job-head">
+        <div><h4{% if forloop.first %} class="big"{% endif %}>{{ job[title] }}</h4><p class="where"><a href="{{ job.link }}" target="_blank" rel="noopener">{{ job.company }}</a>, {{ job.place }}</p></div>
+        {% include logo.html src=job.logo class="logo-job" %}
+      </div>
+      <span class="date">{{ job[dates] }}</span>
+      <div class="desc">
+        {{ job[description] | markdownify }}
+      </div>
+    </article>
+    {%- endfor %}
 
-			<div class="jobs">
-				<div class="job-image" style="background-image:url({{background-jobs.image}})"></div>
-				<div class="job-infos">
-					<h3>{{background-jobs.title}}</h3>
-					<h4><a href="{{background-jobs.link}}" target="_blank">{{background-jobs.company}}</a></h4>
-					<div>{{background-jobs.place}}</div>
-					<div class="job-date">{{background-jobs.start-date}} - {{background-jobs.end-date}}</div>
-					
-				</div>
-				<div class="job-description">
-					<p>{{background-jobs.description | markdownify}}</p>
-				</div>
-			</div>
-			{% endfor %} 
-			
-			<!-- Education section -->
-			<!-- Education section title -->
-			<div class="jobs education" style="grid-row: span 2"> 
-				
-				<div style="fill: #fff; margin-bottom:20px;">
-					<svg xmlns="http://www.w3.org/2000/svg" width="100px" height="100px" viewBox="0 0 14 14" role="img" focusable="false" aria-hidden="true"><path d="m 12.499079,12.25525 c 0.0968,0 0.188377,-0.0436 0.249339,-0.11884 0.06096,-0.0752 0.08473,-0.17385 0.06473,-0.26853 l -0.202146,-0.95662 c 0.115125,-0.11137 0.187491,-0.26686 0.187491,-0.43975 0,-0.182 -0.08106,-0.34343 -0.206876,-0.45558 l 0,-3.32202 -0.810333,0.50146 0,2.82056 c -0.125815,0.11215 -0.2069,0.27358 -0.2069,0.45558 0,0.17291 0.07239,0.32841 0.187515,0.43975 l -0.20217,0.95662 c -0.02,0.0947 0.0038,0.19335 0.06473,0.26853 0.06096,0.0752 0.152539,0.11884 0.249339,0.11884 l 0.625281,0 z M 12.773741,4.75539 7.5021019,1.49209 C 7.3477151,1.39699 7.1736728,1.34925 6.9996305,1.34925 c -0.1740423,0 -0.3482077,0.0477 -0.5016586,0.14284 l -5.271713,3.2633 C 1.0854931,4.84249 0.99999905,4.99633 0.99999905,5.1619 c 0,0.1656 0.085494,0.31949 0.22625985,0.40673 l 5.2716883,3.26333 c 0.153451,0.0952 0.3276163,0.14284 0.5016586,0.14284 0.1740423,0 0.3481092,-0.0477 0.5024714,-0.14284 L 12.773741,5.56863 c 0.140766,-0.0872 0.22626,-0.24113 0.22626,-0.40673 0,-0.16557 -0.08549,-0.31946 -0.22626,-0.40651 z M 6.9996059,9.78508 c -0.3283798,0 -0.6488777,-0.0912 -0.928242,-0.26411 l -3.0750017,-1.90368 0,3.27796 c 0,0.97016 1.7931578,1.7555 4.0032436,1.7555 2.2108742,0 4.0038842,-0.78536 4.0038842,-1.7555 l 0,-3.27796 -3.0748786,1.90368 C 7.6492472,9.69388 7.3279857,9.78508 6.9996059,9.78508 Z"/></svg>
-				</div>
-				<h3 style="font-size:38px;";>Education</h3>
-			</div>
-				<!-- Degree -->
-			<div class="jobs education" style="grid-row:span 3;">
-				
-				<div class="degree">
-					
-					{% for background-education in page.background.background-education %}
-					<div>
-						<h3>{{background-education.degree}}</h3>
-						<div>{{background-education.specialty}}</div>
-						<p>{{background-education.place | markdownify}}</p>
-					</div> 
-					{% endfor %} 
-				</div>
+    <article class="tile navy edu">
+      <div class="top"><svg class="icon" viewBox="1 1.3 12 11.3" aria-hidden="true"><path d="m12.5 12.26c.1 0 .19-.04.25-.12.06-.08.08-.17.06-.27l-.2-.96c.12-.11.19-.27.19-.44 0-.18-.08-.34-.21-.46V6.69l-.81.5v2.82c-.13.12-.21.28-.21.46 0 .17.07.33.19.44l-.2.96c-.02.1 0 .19.06.27.07.08.16.12.25.12zM12.77 4.76 7.5 1.49a.96.96 0 0 0-1 0L1.23 4.76a.48.48 0 0 0 0 .81L6.5 8.83a.96.96 0 0 0 1 0l5.27-3.26a.48.48 0 0 0 0-.81zM7 9.79c-.33 0-.65-.1-.93-.27L3 7.62v3.28c0 .97 1.79 1.75 4 1.75s4-.78 4-1.75V7.62L7.93 9.52c-.28.17-.6.27-.93.27z"/></svg><h3>{{ home.background[education_title] }}</h3></div>
+      <div class="degrees">
+        {%- for degree in home.background.education %}
+        <div class="degree">{% include logo.html src=degree.logo class="logo-plain" %}<div><h4>{{ degree[title] }}</h4><p>{{ degree[specialty] }}</p><p>{{ degree.school }}</p></div></div>
+        {%- endfor %}
+      </div>
+    </article>
 
-			</div>
-			<!-- CV button -->
-			<div class="jobs education cv" style="grid-row: span 1;">
-				<a href="{{page.background.cvlink}}" class="cv-link" target="_blank">Download CV</a>
-			</div>
-		</div>  
-	</div>
-</div> 
+    <a class="tile yellow cv" href="{{ home.background.cv | relative_url }}" target="_blank"><span>{{ home.background[cv_label] }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M4 21h16"/></svg></span></a>
+  </div>
+</section>
 
-<!-- Future sections-->
+<section id="projects" class="wrap">
+  <h2>{{ home.projects[title] }}</h2>
+  <p class="intro">{{ home.projects[intro] }}</p>
+  <div class="bento">
+    {%- for project in home.projects.list %}
+    <article class="tile blue yt">
+      <h3 class="big">{{ project.title }}</h3>
+      <p>{{ project[text] }}</p>
+      {%- if project[stat] %}
+      <p class="stats"><strong>{{ project[stat] }}</strong> {{ project[note] }}</p>
+      {%- endif %}
+      {%- if project.video and project.video != "" %}
+      <video class="shot" src="{{ project.video | relative_url }}" poster="{{ project.image | relative_url }}" muted loop playsinline preload="none"></video>
+      {%- else %}
+      <img class="shot" src="{{ project.image | relative_url }}" alt="" loading="lazy">
+      {%- endif %}
+      <a class="btn" href="{{ project.link }}" target="_blank" rel="noopener" data-project="{{ project.title | escape }}">{{ ui.see_project }}</a>
+    </article>
+    {%- endfor %}
+    {%- assign github = home.projects.github %}
+    <article class="tile yellow gh">
+      <h3>{{ github[title] }}</h3>
+      <p>{{ github[text] }}</p>
+      <a class="more" href="{{ github.link }}" target="_blank" rel="noopener">{{ github.link | remove: "https://" }}</a>
+    </article>
+  </div>
+</section>
 
-<!-- Skills --> 
-<!--<div id="skills" class="wrapper">
-	<h2 class="caps">Skills</h2>
-</div>-->
-
-<!-- Projects -->    
-<!--<div id="projects" class="wrapper">
-		<h2 class="caps">Projects</h2>
-	</div>-->
-
-
-<!-- Contact form -->
-<div id="contact" class="wrapper">
-	<h2 class="caps">Contact me !</h2>
-
-	<div class="grid50">
-		<h3>
-			Ready to connect? I'm just a message away!
-		</h3>
-		<div style="position:relative;">
-			<div class="form-message" hidden>Error or Win message</div>
-			<form id="gform" name="gform" target="hidden_iframe" onsubmit="submitted=true;" action="https://docs.google.com/forms/u/1/d/e/1FAIpQLSdaV-KdbBI6kf4oGFQ5RROskmqajMYb-hRH-ctbKHCFqBIWkw/formResponse">
-				<label>Name</label><br/>
-				<input type="text" name="entry.393927792" id="name" required>
-				<label>Email</label><br/>
-				<input type="mail" name="entry.1610294210" id="email" required>
-				<label>Message</label>
-				<textarea type="text" required maxlength="5000" name="entry.566675216" id="message"></textarea>
-				<label>Captcha. Please type: f38ce69rx</label>                
-				<input type="text" placeholder="f38ce69rx" name="entry.166478920" id="captcha" required>  
-				<div><input type="submit" id="submit" disabled></div>
-			</form>
-		</div>
-	</div>
-	
-		
-</div>
-        
-
-	<iframe name="hidden_iframe" id="hidden_iframe" style="display:none" onload="if(submitted){}"></iframe>
-	<script>
-		var submitted=false;
-	</script>
-	
-	<script>
-	/* Si submit, affichage message OK */
-document.getElementById('gform').addEventListener('submit', function(e) {
-    
-    
-	let formMessage = document.querySelector(".form-message");
-	formMessage.hidden = false;
-	formMessage.style.opacity = "1";
-	formMessage.style.visibility = "visible";
-	formMessage.style.color = "green";
-	formMessage.style.transform = "translate(-50%, -50%) scale3d(1, 1, 1)";
-	formMessage.innerText = "Message successfully sent !";
-
-	setTimeout(function() {
-		formMessage.style.visibility = "hidden";
-		formMessage.style.opacity = "0";
-		formMessage.style.transform = "translate(-50%, -50%) scale3d(0,85, 0,85, 1)";
-		document.getElementById("name").value ="";
-		document.getElementById("email").value ="";
-		document.getElementById("message").value ="";
-		document.getElementById("captcha").value ="";
-    }, 3000);
-});
-
-/* Gestion du click sur bouton alors que capcha pas ok */
-
-
-document.getElementById('submit').parentElement.addEventListener('click', function(e) {
-	let captchaValue = document.getElementById('captcha').value;
-    let submitButton = document.getElementById('submit');
-
-
-		if (captchaValue !== "f38ce69rx") {
-			let formMessage = document.querySelector(".form-message");
-			formMessage.hidden = false;
-			formMessage.style.opacity = "1";
-			formMessage.style.visibility = "visible";
-			formMessage.style.transform = "translate(-50%, -50%) scale3d(1, 1, 1)";
-			formMessage.style.color = "red";
-			formMessage.innerText = "Wrong captcha";
-
-			setTimeout(function() {
-			formMessage.style.visibility = "hidden";
-			formMessage.style.opacity = "0";
-			formMessage.style.transform = "translate(-50%, -50%) scale3d(0,85, 0,85, 1)";
-			formMessage.style.color = "red";
-			}, 3000);
-
-		}
-
-});
-
-/* Changement couleur capcha quand OK */ 
-document.getElementById('captcha').addEventListener('input', function(e) {
-    let captchaValue = document.getElementById('captcha').value;
-    let submitButton = document.getElementById('submit');
-
-    if (captchaValue === "f38ce69rx") {
-        submitButton.disabled = false;
-        document.getElementById('captcha').style.color = 'green';
-		document.getElementById("captcha").style.fontWeight = "bold";
-
-    } else {
-        submitButton.disabled = true;
-        document.getElementById('captcha').style.color = 'red';
-    }
-});
-
-
-	</script>
-	<!-- FIN Contact GOOGLE -->
-
-	
-	
-	
-	
-	
+<section id="contact" class="wrap contact">
+  <div>
+    <h2>{{ home.contact[title] }}</h2>
+    <p class="intro">{{ home.contact[intro] }}</p>
+  </div>
+  <div class="bento">
+    <div class="tile form">
+      <!-- Sent to a Google Form through a hidden iframe. The captcha limits spam. -->
+      <form id="gform" target="hidden_iframe" action="https://docs.google.com/forms/u/1/d/e/1FAIpQLSdaV-KdbBI6kf4oGFQ5RROskmqajMYb-hRH-ctbKHCFqBIWkw/formResponse" data-sent="{{ ui.form_sent | escape }}" data-captcha-error="{{ ui.form_captcha_error | escape }}">
+        <label>{{ ui.form_name }}<input name="entry.393927792" autocomplete="name" required></label>
+        <label>{{ ui.form_email }}<input type="email" name="entry.1610294210" autocomplete="email" required></label>
+        <label class="full">{{ ui.form_message }}<textarea name="entry.566675216" maxlength="5000" required></textarea></label>
+        <label class="full">{{ ui.form_captcha }} f38ce69rx<input id="captcha" name="entry.166478920" placeholder="f38ce69rx" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+        <button>{{ ui.form_send }}</button>
+        <p id="sent" role="status"></p>
+      </form>
+      <iframe name="hidden_iframe" title="Form" hidden></iframe>
+    </div>
+  </div>
+</section>
